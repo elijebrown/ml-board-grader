@@ -1,0 +1,14 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "cd web && bun install --frozen-lockfile",
+  "buildCommand": "cd web && bun run build",
+  "outputDirectory": "web/dist",
+  "cleanUrls": true,
+  "functions": {
+    "api/grade.py": {
+      "excludeFiles": "{web,board_images,scripts}/**",
+      "maxDuration": 30
+    }
+  }
+}

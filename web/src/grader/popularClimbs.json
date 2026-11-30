@@ -1,0 +1,122 @@
+[
+  {
+    "name": "Moon Landing",
+    "frames": "p4125r42p4146r45p4149r45p4180r45p4212r43p4214r43p4235r45p4238r42p4268r45p4272r43p4274r43p4334r44p4363r44",
+    "angle": 40,
+    "grade": "6a/V3",
+    "difficulty": 16.0,
+    "ascents": 6712
+  },
+  {
+    "name": "Guessing Games",
+    "frames": "p4123r42p4176r45p4238r42p4241r43p4264r45p4276r44p4301r43p4330r43p4354r45p4362r43",
+    "angle": 40,
+    "grade": "6b/V4",
+    "difficulty": 17.98,
+    "ascents": 5490
+  },
+  {
+    "name": "Half Mast",
+    "frames": "p4205r45p4241r43p4262r45p4265r45p4296r43p4326r43p4328r43p4331r43p4334r44p4352r42p4363r44p4378r45p4412r42p4418r43",
+    "angle": 40,
+    "grade": "6a/V3",
+    "difficulty": 16.01,
+    "ascents": 4885
+  },
+  {
+    "name": "Angel Eyes",
+    "frames": "p4180r45p4189r44p4241r43p4262r45p4274r43p4299r43p4354r42p4408r45p4415r42",
+    "angle": 40,
+    "grade": "6c/V5",
+    "difficulty": 19.97,
+    "ascents": 4542
+  },
+  {
+    "name": "Lightest Pair of Shorts",
+    "frames": "p4131r44p4156r43p4158r43p4189r44p4201r45p4214r43p4225r45p4272r43p4292r45p4296r43p4328r43p4352r42p4408r45p4412r42",
+    "angle": 40,
+    "grade": "6b/V4",
+    "difficulty": 17.99,
+    "ascents": 4271
+  },
+  {
+    "name": "Young and Beautiful",
+    "frames": "p4122r45p4125r42p4147r45p4158r43p4182r42p4185r43p4189r44p4215r43p4218r44p4265r45p4269r45",
+    "angle": 40,
+    "grade": "5b/V1",
+    "difficulty": 13.96,
+    "ascents": 4149
+  },
+  {
+    "name": "daisy",
+    "frames": "p4117r45p4150r42p4233r45p4238r43p4269r43p4301r43p4327r43p4330r43p4350r45p4391r44p4410r45p4411r45p4419r44",
+    "angle": 40,
+    "grade": "6c/V5",
+    "difficulty": 19.96,
+    "ascents": 3970
+  },
+  {
+    "name": "whampoa market",
+    "frames": "p4129r43p4148r45p4149r45p4189r44p4210r45p4214r43p4215r43p4218r44p4241r43p4262r45p4269r43p4296r42p4354r42p4378r45",
+    "angle": 40,
+    "grade": "5c/V2",
+    "difficulty": 15.0,
+    "ascents": 3846
+  },
+  {
+    "name": "The Nickelbacker",
+    "frames": "p4122r42p4125r43p4143r45p4146r45p4149r42p4170r45p4182r43p4235r45p4242r43p4255r45p4272r43p4274r43p4334r44p4363r44",
+    "angle": 40,
+    "grade": "6b/V4",
+    "difficulty": 17.97,
+    "ascents": 3733
+  },
+  {
+    "name": "orbit",
+    "frames": "p4125r45p4131r44p4186r43p4189r44p4210r45p4262r45p4264r45p4272r43p4274r43p4296r42p4328r43p4354r45p4407r45p4413r42",
+    "angle": 40,
+    "grade": "6a+/V3",
+    "difficulty": 16.97,
+    "ascents": 3484
+  },
+  {
+    "name": "Gone sledding",
+    "frames": "p4205r45p4208r42p4240r45p4241r43p4266r45p4269r42p4272r43p4321r45p4331r43p4334r44p4363r44",
+    "angle": 40,
+    "grade": "5a/V1",
+    "difficulty": 13.02,
+    "ascents": 3276
+  },
+  {
+    "name": "Step Jet",
+    "frames": "p4129r43p4142r45p4172r45p4184r43p4189r44p4215r43p4218r44p4226r45p4241r43p4262r45p4269r43p4296r42p4354r42p4378r45",
+    "angle": 40,
+    "grade": "6b/V4",
+    "difficulty": 17.98,
+    "ascents": 3050
+  },
+  {
+    "name": "Pax",
+    "frames": "p4210r45p4218r44p4262r45p4264r45p4269r42p4272r43p4274r43p4276r44p4326r45p4328r43p4349r45p4353r42p4381r45",
+    "angle": 40,
+    "grade": "5c/V2",
+    "difficulty": 15.0,
+    "ascents": 2826
+  },
+  {
+    "name": "Frog Man",
+    "frames": "p4122r45p4155r43p4212r43p4215r43p4218r44p4238r42p4241r43p4262r45p4264r45p4269r43p4276r44p4296r42p4350r45",
+    "angle": 40,
+    "grade": "6a/V3",
+    "difficulty": 16.02,
+    "ascents": 2809
+  },
+  {
+    "name": "Heat Wave",
+    "frames": "p4180r42p4209r42p4211r43p4262r45p4270r43p4301r43p4330r43p4362r43p4363r44p4414r45",
+    "angle": 40,
+    "grade": "7a/V6",
+    "difficulty": 21.93,
+    "ascents": 2782
+  }
+]

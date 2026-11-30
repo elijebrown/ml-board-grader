@@ -1,0 +1,14 @@
+# Not needed to build or run the deployed app
+board_images
+scripts
+.venv
+__pycache__
+web/node_modules
+web/dist
+
+# Source screenshots / originals kept at the repo root
+/bottomLeft.jpg
+/bottomRight.PNG
+/fullBoard.jpg
+/cow-dance.gif
+/its-cold-out-imma-wear-ma-jamas-v0-dwjve05ymp8e1.png

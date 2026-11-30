@@ -1,13 +1,14 @@
 import { useState, type CSSProperties } from 'react'
 import { BOARD, HOLDS, ROLE_INFO, type Hold, type HoldRole, type HoldSelection } from './board'
-import mainlineImg from './images/70-v2.png'
-import auxiliaryImg from './images/71-v3.png'
-import mainlineKickImg from './images/72.png'
-import auxiliaryKickImg from './images/73.png'
+import mainlineImg from './images/70-v2.webp'
+import auxiliaryImg from './images/71-v3.webp'
+import mainlineKickImg from './images/72.webp'
+import auxiliaryKickImg from './images/73.webp'
 
 const LAYERS = [mainlineImg, auxiliaryImg, mainlineKickImg, auxiliaryKickImg]
 
 const RING_RADIUS = 21
+const RING_WIDTH = 5
 const HIT_RADIUS = 20
 
 export interface KilterBoardProps {
@@ -43,8 +44,8 @@ export function KilterBoard({
   return (
     <svg
       viewBox={`0 0 ${BOARD.imageWidth} ${BOARD.imageHeight}`}
-      className={className}
-      style={{ display: 'block', width: '100%', height: 'auto', background, userSelect: 'none', ...style }}
+      className={`block h-auto w-full select-none ${className ?? ''}`}
+      style={{ background, ...style }}
       role="group"
       aria-label={BOARD.name}
     >
@@ -65,19 +66,20 @@ export function KilterBoard({
                 r={RING_RADIUS}
                 fill="none"
                 stroke={ROLE_INFO[role].color}
-                strokeWidth={5}
+                strokeWidth={RING_WIDTH}
                 pointerEvents="none"
               />
             )}
-            {hovered && (
+            {/* A selected hold keeps its role ring; the hover ring would cover it. */}
+            {hovered && !role && (
               <circle
                 data-ring="hover"
                 cx={hold.cx}
                 cy={hold.cy}
-                r={RING_RADIUS + (role ? 6 : 0)}
+                r={RING_RADIUS}
                 fill="none"
                 stroke="#9ca3af"
-                strokeWidth={4}
+                strokeWidth={RING_WIDTH}
                 pointerEvents="none"
               />
             )}
@@ -87,7 +89,7 @@ export function KilterBoard({
               cy={hold.cy}
               r={HIT_RADIUS}
               fill="transparent"
-              style={{ cursor: 'pointer', outline: 'none' }}
+              className="cursor-pointer outline-none"
               tabIndex={0}
               role="button"
               aria-label={`Hold ${hold.key}${role ? `, ${ROLE_INFO[role].label}` : ''}`}

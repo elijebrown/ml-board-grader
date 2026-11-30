@@ -2,7 +2,14 @@
 
 Request:  {"frames": "p4131r42p4200r43...", "angle": 40}
           frames = Kilter frames string (placement id + role id 42 start / 43 middle / 44 finish / 45 foot)
-Response: {"grade": "6c/V5", "v": 5, "difficulty": 20.37, "model": "tf-large-lf-holds"}
+Response: {"grade": "6c/V5", "v": 5, "difficulty": 20.37, "model": "tf-large-lf-holds",
+           "spread": 0.21, "unusual": false,
+           "confidence": {"within_1v": 0.91, "within_3": 0.97}}   # confidence only with a --dist model, else null
+  spread   = std of the 5 fold models' predictions. On real climbs it barely tracks error, but it jumps on
+             climbs unlike anything in the data (e.g. impossible reaches): unusual = spread above the 99th
+             percentile of real test climbs, i.e. "don't trust this grade".
+  within_1v = probability the true V grade is within ±1 of `v`; within_3 = probability the true difficulty
+             is within ±3 sub-grades of `difficulty`. Both from the model's grade-probability head.
 
 The model (api/model/grader.int8.onnx) is a 5-fold transformer ensemble trained on the 10x12 Full Ride
 Homewall (holds + angle only), exported from grademe-ML with `python -m grademe.hw.export`.
@@ -25,6 +32,7 @@ HOLDS = {int(k): v for k, v in META["holds"].items()}  # placement id -> [token 
 ROLES = {int(k): v for k, v in META["roles"].items()}  # Kilter role id -> model role id
 GRADES = {int(k): v for k, v in META["grades"].items()}
 LO, HI = min(GRADES), max(GRADES)
+BAND = 3  # sub-grades either side of the prediction for confidence.within_3
 ANGLES = range(0, 71, 5)
 MAX_BODY = 4096
 FRAME_RE = re.compile(r"p(\d+)r(\d+)")
@@ -67,10 +75,24 @@ def featurize(frames, angle):
     }
 
 
+def v_of(d):
+    return GRADES[int(np.clip(d, LO, HI))]["v"]
+
+
+def confidence(probs, difficulty, v):
+    bins = np.arange(META["probs_lo"], META["probs_lo"] + len(probs))
+    bin_v = np.array([v_of(b) for b in bins])
+    return {"within_1v": round(float(probs[np.abs(bin_v - v) <= 1].sum()), 3),
+            "within_3": round(float(probs[np.abs(bins - difficulty) <= BAND].sum()), 3)}
+
+
 def grade(frames, angle):
-    difficulty = float(SESSION.run(None, featurize(frames, angle))[0][0])
+    out = SESSION.run(None, featurize(frames, angle))
+    difficulty, spread = float(out[0][0]), float(out[1][0].std())
     g = GRADES[int(np.clip(np.rint(difficulty), LO, HI))]
-    return {"grade": g["name"], "v": g["v"], "difficulty": round(difficulty, 2), "model": META["model"]}
+    return {"grade": g["name"], "v": g["v"], "difficulty": round(difficulty, 2), "model": META["model"],
+            "spread": round(spread, 3), "unusual": spread > META["spread_flag"],
+            "confidence": confidence(out[2][0], difficulty, g["v"]) if len(out) > 2 else None}
 
 
 class handler(BaseHTTPRequestHandler):
